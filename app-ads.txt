@@ -1,3 +1,2 @@
-# Replace the line below with the one AdMob gives you (Apps > app-ads.txt), then remove the leading "#".
 google.com, pub-6461644029888355, DIRECT, f08c47fec0942fa0
 
