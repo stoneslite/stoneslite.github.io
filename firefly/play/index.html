@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arrow Blaze - Firefly Trails: play free</title>
+<meta name="description" content="Play 50 free levels of Arrow Blaze - Firefly Trails in your browser. A calm arrow puzzle: free every firefly and light the pictures in the night sky.">
+<meta name="apple-itunes-app" content="app-id=6848321084">
+<style>
+  :root { --night: #0d1221; --gold: #ffcc4d; --ink: #e8ebf5; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: var(--night); color: var(--ink); font: 16px/1.4 -apple-system, system-ui, sans-serif; }
+  main { display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-width: 480px; margin: 0 auto;
+         padding: max(8px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); }
+  header { display: flex; align-items: center; gap: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  header .space { flex: 1; }
+  a.get { background: var(--gold); color: var(--night); text-decoration: none; font-size: 13px; padding: 5px 11px; border-radius: 999px; }
+  button { font: inherit; color: var(--ink); background: #1b2238; border: 0; border-radius: 12px; cursor: pointer; }
+  button:disabled { opacity: .35; cursor: default; }
+  #sound { padding: 3px 9px; font-size: 14px; }
+  #advice-row { display: flex; align-items: center; gap: 8px; min-height: 48px; }
+  #advice { flex: 1; text-align: center; font-size: 15px; margin: 0; }
+  #skip { padding: 6px 12px; }
+  #field { flex: 1; min-height: 0; position: relative; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
+  nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+  nav button { padding: 10px 0; font-size: 13px; }
+  #safety, #next { margin-top: 8px; padding: 11px; font-weight: 600; }
+  #safety { background: #f08a3c; color: var(--night); }
+  #next { background: var(--gold); color: var(--night); }
+  [hidden] { display: none !important; }
+  #praise { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none;
+            font-size: 48px; font-weight: 800; color: #ffe68c; text-shadow: 0 0 24px rgba(255, 210, 90, .8); }
+  #praise.show { animation: praise 2.3s ease both; }
+  @keyframes praise { 0% { opacity: 0; transform: scale(.2); } 20% { opacity: 1; transform: scale(1.12); } 30% { transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { #praise.show { animation-name: fade; } @keyframes fade { 0%, 100% { opacity: 0; } 20%, 75% { opacity: 1; } } }
+  #end { position: fixed; inset: 0; background: rgba(13, 18, 33, .97); display: flex; flex-direction: column;
+         align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 14px; }
+  #end h1 { margin: 0; color: #ffe68c; }
+  #end p { margin: 0; max-width: 22rem; }
+  #end a.get { font-size: 17px; font-weight: 700; padding: 13px 22px; }
+  #again { background: none; text-decoration: underline; }
+  footer { text-align: center; font-size: 12px; opacity: .55; margin-top: 6px; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span id="title">Level 1 of 50</span>
+    <span class="space"></span>
+    <span id="turns" hidden></span>
+    <button id="sound" type="button"></button>
+    <a class="get" href="https://apps.apple.com/us/app/firefly-trails/id6848321084">Get the app</a>
+  </header>
+  <div id="advice-row">
+    <p id="advice" aria-live="polite"></p>
+    <button id="skip" type="button" hidden>Skip</button>
+  </div>
+  <div id="field"><canvas id="board" role="img"></canvas></div>
+  <nav>
+    <button id="hint" type="button">Hint</button>
+    <button id="undo" type="button">Undo</button>
+    <button id="redo" type="button">Redo</button>
+    <button id="restart" type="button">Restart</button>
+  </nav>
+  <button id="safety" type="button">Back to safety</button>
+  <button id="next" type="button" hidden>Next level</button>
+  <footer><a href="../">Arrow Blaze - Firefly Trails</a> · © 2026 Stoneslite</footer>
+</main>
+<div id="praise" aria-hidden="true"></div>
+<div id="end" hidden role="dialog" aria-labelledby="end-title">
+  <h1 id="end-title">You freed them all!</h1>
+  <p>That's all 50 free levels. The app has 2,500 levels, hundreds of night-sky scenes to collect, and plays offline.</p>
+  <a class="get" href="https://apps.apple.com/us/app/firefly-trails/id6848321084">Keep playing on the App Store</a>
+  <p>For iPhone. Free to download, with ads and optional purchases.</p>
+  <button id="again" type="button">Play the free levels again</button>
+</div>
+<script src="levels.js"></script>
+<script src="rules.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
